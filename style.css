@@ -1,0 +1,361 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Retro 16-bit pixel font */
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+
+body {
+    background-color: #2a4a5a; /* Retro dark blue background */
+    font-family: 'Press Start 2P', 'Courier New', monospace;
+    overflow: hidden;
+    color: #ffffff;
+    image-rendering: pixelated;
+    image-rendering: -moz-crisp-edges;
+    image-rendering: crisp-edges;
+}
+
+/* Game Frame Container */
+.game-container {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #1a3a4a 0%, #2a4a5a 50%, #1a3a4a 100%);
+    padding-bottom: 120px; /* Space for score panel */
+}
+
+/* Ornate Golden Frame */
+.game-frame {
+    position: absolute;
+    border: 8px solid #d4af37; /* Golden yellow */
+    box-shadow: 
+        inset 0 0 0 2px #8b6914,
+        0 0 0 4px #8b6914,
+        0 0 20px rgba(212, 175, 55, 0.5);
+    pointer-events: none;
+    z-index: 10;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+/* Decorative frame corners */
+.game-frame::before,
+.game-frame::after {
+    content: '';
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    border: 3px solid #d4af37;
+}
+
+.game-frame::before {
+    top: -4px;
+    left: -4px;
+    border-right: none;
+    border-bottom: none;
+}
+
+.game-frame::after {
+    bottom: -4px;
+    right: -4px;
+    border-left: none;
+    border-top: none;
+}
+
+/* Control Panel Styles - Retro Sidebar */
+.control-panel {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    background: #7fb3d3; /* Light blue retro color */
+    border: 4px solid #d4af37; /* Golden border */
+    border-radius: 0; /* Pixel art - no rounded corners */
+    padding: 15px;
+    min-width: 200px;
+    max-width: 220px;
+    box-shadow: 
+        inset 0 0 0 2px #5a8ba3,
+        4px 4px 0px rgba(0, 0, 0, 0.3);
+    z-index: 1000;
+    pointer-events: auto;
+    image-rendering: pixelated;
+}
+
+.control-panel h3 {
+    color: #d4af37; /* Golden yellow */
+    font-size: 12px;
+    margin-bottom: 12px;
+    text-align: center;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    line-height: 1.6;
+}
+
+.control-group {
+    margin-bottom: 12px;
+}
+
+.control-group label {
+    display: block;
+    color: #1a1a2e; /* Dark text */
+    font-size: 10px;
+    margin-bottom: 6px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    line-height: 1.5;
+}
+
+.control-group input[type="range"] {
+    width: 100%;
+    height: 8px;
+    background: #5a8ba3; /* Darker blue */
+    border: 2px solid #1a1a2e;
+    border-radius: 0; /* Pixel art - square */
+    outline: none;
+    -webkit-appearance: none;
+    image-rendering: pixelated;
+}
+
+.control-group input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 14px;
+    height: 14px;
+    background: #d4af37; /* Golden */
+    border: 2px solid #8b6914;
+    border-radius: 0; /* Square pixel art thumb */
+    cursor: pointer;
+    box-shadow: 2px 2px 0px rgba(0, 0, 0, 0.3);
+}
+
+.control-group input[type="range"]::-webkit-slider-thumb:hover {
+    background: #f4cf47;
+    box-shadow: 3px 3px 0px rgba(0, 0, 0, 0.4);
+}
+
+.control-group input[type="range"]::-moz-range-thumb {
+    width: 14px;
+    height: 14px;
+    background: #d4af37;
+    border: 2px solid #8b6914;
+    border-radius: 0;
+    cursor: pointer;
+    box-shadow: 2px 2px 0px rgba(0, 0, 0, 0.3);
+}
+
+.control-value {
+    color: #1a1a2e;
+    font-size: 10px;
+    text-align: right;
+    margin-top: 4px;
+    font-weight: normal;
+}
+
+.button-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-top: 12px;
+}
+
+.obstacle-btn {
+    padding: 8px 12px;
+    background: #5a8ba3; /* Darker blue */
+    border: 3px solid #1a1a2e;
+    border-radius: 0; /* Pixel art */
+    color: #ffffff;
+    cursor: pointer;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    transition: none; /* No smooth transitions for pixel art */
+    outline: none;
+    box-shadow: 2px 2px 0px rgba(0, 0, 0, 0.3);
+    image-rendering: pixelated;
+    line-height: 1.5;
+}
+
+.obstacle-btn:hover {
+    background: #6b9bc3;
+    transform: translate(1px, 1px);
+    box-shadow: 1px 1px 0px rgba(0, 0, 0, 0.3);
+}
+
+.obstacle-btn:active {
+    transform: translate(2px, 2px);
+    box-shadow: none;
+}
+
+.obstacle-btn.active {
+    background: #d4af37; /* Golden when active */
+    border-color: #8b6914;
+    color: #1a1a2e;
+    box-shadow: 2px 2px 0px rgba(0, 0, 0, 0.3);
+}
+
+.clear-btn {
+    padding: 8px 12px;
+    background: #c94a4a; /* Retro red */
+    border: 3px solid #8b2a2a;
+    border-radius: 0; /* Pixel art */
+    color: #ffffff;
+    cursor: pointer;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    transition: none;
+    outline: none;
+    margin-top: 8px;
+    box-shadow: 2px 2px 0px rgba(0, 0, 0, 0.3);
+    image-rendering: pixelated;
+    line-height: 1.5;
+}
+
+.clear-btn:hover {
+    background: #d95a5a;
+    transform: translate(1px, 1px);
+    box-shadow: 1px 1px 0px rgba(0, 0, 0, 0.3);
+}
+
+.clear-btn:active {
+    transform: translate(2px, 2px);
+    box-shadow: none;
+}
+
+/* Score Display - Retro Style */
+.score-display {
+    color: #1a1a2e;
+    font-size: 10px;
+    margin-bottom: 6px;
+    font-weight: normal;
+    line-height: 1.6;
+}
+
+.success-display {
+    color: #2d8f2d; /* Retro green */
+    font-size: 10px;
+    margin-top: 6px;
+    font-weight: normal;
+    text-transform: uppercase;
+    line-height: 1.6;
+}
+
+.instructions {
+    color: #1a1a2e;
+    font-size: 8px;
+    margin-top: 12px;
+    text-align: center;
+    line-height: 1.6;
+    padding-top: 8px;
+    border-top: 2px solid #5a8ba3;
+}
+
+/* Canvas container - Retro Styling */
+#defaultCanvas0 {
+    display: block;
+    margin: 0 auto;
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 5;
+    image-rendering: pixelated;
+    image-rendering: -moz-crisp-edges;
+    image-rendering: crisp-edges;
+}
+
+/* Bottom Score Panel - Retro Style */
+.score-panel {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 120px;
+    background: #5a3a2a; /* Brown wood texture color */
+    border-top: 6px solid #d4af37; /* Golden top border */
+    box-shadow: 0 -4px 10px rgba(0, 0, 0, 0.5);
+    z-index: 100;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    padding: 20px;
+    image-rendering: pixelated;
+}
+
+.score-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    position: relative;
+}
+
+.score-label {
+    color: #d4af37; /* Golden yellow */
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.score-value {
+    display: flex;
+    gap: 4px;
+    align-items: center;
+}
+
+.odometer-wheel {
+    width: 24px;
+    height: 32px;
+    background: #d4af37;
+    border: 3px solid #8b6914;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    color: #1a1a2e;
+    box-shadow: inset 0 0 4px rgba(0, 0, 0, 0.3);
+    position: relative;
+    overflow: hidden;
+}
+
+.odometer-wheel::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: rgba(255, 255, 255, 0.3);
+}
+
+.odometer-wheel::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: rgba(0, 0, 0, 0.3);
+}
+
+/* Decorative elements between score sections */
+.score-section:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    right: -20px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 16px;
+    height: 16px;
+    background: #d4af37;
+    border: 2px solid #8b6914;
+    clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+    opacity: 0.6;
+}
+
+
